@@ -2,6 +2,7 @@
   "name": "roady-cross",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "You are the car. The chickens are the traffic.",
   "scripts": {

@@ -42,3 +42,7 @@ Everything lives in `localStorage` under `roady-cross:save`, with a previous cop
 `npm test` runs the simulation, save and mission tests.
 
 To add a vehicle, append to `VEHICLES` in `src/render/vehicles.ts`. To add an animal, add it to `SPECIES` in `src/sim/content.ts`, give it a model in `src/render/animals.ts` and a verdict in `src/report.ts`, then list it in a biome.
+
+## License
+
+[MIT](LICENSE)
