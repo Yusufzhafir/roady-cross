@@ -20,7 +20,7 @@
     html, body { margin: 0; height: 100%; overflow: hidden; background: #0d6b50; color: #fff; }
     #ui:not(.ready) { visibility: hidden; }
     #loading {
-      position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: fixed; inset: 0; z-index: 1; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 0 24px; text-align: center; background: #0d6b50; font: 800 19px/1.3 system-ui, sans-serif; transition: opacity .3s;
     }
     #loading.gone { opacity: 0; pointer-events: none; }
@@ -94,6 +94,10 @@
         <button id="open-daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z"/></svg><span>Daily</span><i id="dot-daily" hidden></i></button>
         <button id="open-settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9v2H4zm13 0h3v2h-3zM4 16h3v2H4zm7 0h9v2h-9zM14 4h2.500v6H14zM8 14h2.500v6H8zM4 11h16v2H4z"/></svg><span>Settings</span></button>
       </nav>
+      <p class="credit">
+        <a href="https://shadiq.id" target="_blank" rel="noopener">Made by Yusuf Shadiq</a>
+        <a href="https://github.com/Yusufzhafir/roady-cross" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.600.113.820-.258.820-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.300-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Star on GitHub</a>
+      </p>
     </section>
 
     <section class="over" data-on="over" aria-label="Incident report">

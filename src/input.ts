@@ -22,14 +22,14 @@ export function listen(surface: HTMLElement, actions: Actions) {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if (document.querySelector('dialog[open]')) return;
     const dir = KEYS[e.code];
-    const onButton = e.target instanceof HTMLButtonElement;
+    const onControl = e.target instanceof HTMLButtonElement || e.target instanceof HTMLAnchorElement;
     if (dir) {
       e.preventDefault();
       actions.move(dir);
-    } else if (e.code === 'KeyH' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || (e.code === 'Space' && !onButton)) {
+    } else if (e.code === 'KeyH' || e.code === 'ShiftLeft' || e.code === 'ShiftRight' || (e.code === 'Space' && !onControl)) {
       e.preventDefault();
       actions.honk();
-    } else if (e.code === 'Enter' && !onButton) actions.confirm();
+    } else if (e.code === 'Enter' && !onControl) actions.confirm();
     else if (e.code === 'Escape' || e.code === 'KeyP') {
       // Otherwise the same key press would close the pause sheet it just opened.
       e.preventDefault();
@@ -39,9 +39,23 @@ export function listen(surface: HTMLElement, actions: Actions) {
 
   onSwipe(surface, actions.move, () => actions.move('up'));
 
-  // Safari ignores user-scalable=no, so pinches are stopped here.
-  document.addEventListener('gesturestart', (e) => e.preventDefault());
+  blockZoom();
   document.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+
+/** Browsers ignore user-scalable=no for trackpads, and Safari for fingers too, so pinches are stopped here. */
+function blockZoom() {
+  // Someone who is zoomed in anyway must be able to pinch back out.
+  const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+  // Safari on a Mac zooms on every step of a pinch, so stopping only the start is not enough.
+  let blocking = false;
+  document.addEventListener('gesturestart', (e) => {
+    blocking = !zoomed();
+    if (blocking) e.preventDefault();
+  });
+  for (const step of ['gesturechange', 'gestureend']) document.addEventListener(step, (e) => { if (blocking) e.preventDefault(); });
+  // Everywhere else a trackpad pinch arrives as a wheel with Ctrl held.
+  window.addEventListener('wheel', (e) => { if (e.ctrlKey && !zoomed()) e.preventDefault(); }, { passive: false });
 }
 
 /** Fires as soon as a finger has clearly moved, without waiting for it to lift. */
